@@ -112,7 +112,6 @@ object NudgeScheduler {
             .setStyle(Notification.BigTextStyle().bigText(messages[selected]))
             .setContentIntent(contentIntent)
             .setAutoCancel(true)
-            .setSilent(true)
             .setCategory(Notification.CATEGORY_REMINDER)
             .build()
         manager.notify(NOTIFICATION_ID, notification)
