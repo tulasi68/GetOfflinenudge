@@ -21,8 +21,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -o GetOfflineNudge.zip
-      - run: gradle assembleDebug
-      - run: gh release create v${{ github.run_number }} app/build/outputs/apk/debug/app-debug.apk --title "Test build ${{ github.run_number }}"
+      - name: Build native nudge app
+        run: gradle --no-daemon -p android assembleDebug
+      - name: Prepare release APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/GetOfflineNudge.apk
+      - name: Publish APK
+        run: gh release create v${{ github.run_number }} dist/GetOfflineNudge.apk --title "GetOffline Nudge build ${{ github.run_number }}" --notes "Privacy-first native nudge app."
         env:
           GH_TOKEN: ${{ github.token }}
