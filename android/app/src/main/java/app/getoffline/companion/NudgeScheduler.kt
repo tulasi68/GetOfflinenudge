@@ -14,7 +14,7 @@ import android.os.Build
 
 object NudgeScheduler {
     const val PREFS = "getoffline_nudge_settings"
-    const val CHANNEL_ID = "gentle_nudges"
+    const val CHANNEL_ID = "gentle_nudges_popup_v2"
     const val ACTION_NUDGE = "app.getoffline.companion.ACTION_NUDGE"
     private const val ALARM_REQUEST = 4101
     private const val NOTIFICATION_ID = 4102
@@ -77,8 +77,8 @@ object NudgeScheduler {
         if (!isEnabled(context) || !hasNotificationPermission(context)) return
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26) {
-            val channel = NotificationChannel(CHANNEL_ID, "Gentle nudges", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Quiet reminders to take a short screen break"
+            val channel = NotificationChannel(CHANNEL_ID, "Gentle nudges", NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = "Silent heads-up reminders to take a short screen break"
                 setSound(null, null)
                 enableVibration(false)
                 setShowBadge(false)
