@@ -1,5 +1,6 @@
 name: Build APK
-on: workflow_dispatch
+on:
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -7,6 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out GetOffline Android source
+        uses: actions/checkout@v4
+        with:
+          repository: tulasi68/GetOffline
+          ref: native-nudge
+          path: GetOffline
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +21,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -o GetOfflineNudge.zip
-      - run: gradle assembleDebug
-      - run: gh release create v${{ github.run_number }} app/build/outputs/apk/debug/app-debug.apk --title "Test build ${{ github.run_number }}"
+      - name: Build native nudge app
+        run: gradle -p GetOffline/android-companion assembleDebug
+      - name: Prepare release APK
+        run: |
+          mkdir -p dist
+          cp GetOffline/android-companion/app/build/outputs/apk/debug/app-debug.apk dist/GetOfflineNudge.apk
+      - name: Publish APK
+        run: gh release create v${{ github.run_number }} dist/GetOfflineNudge.apk --title "GetOffline Nudge build ${{ github.run_number }}" --notes "Built from tulasi68/GetOffline branch native-nudge."
         env:
           GH_TOKEN: ${{ github.token }}
