@@ -1,16 +1,23 @@
 # GetOffline Nudge
 
-Android notification companion for GetOffline.
+Privacy-first Android companion for [GetOffline](https://getoffline.tulasianand6.workers.dev/).
 
-The Android application source of truth is maintained in [GetOffline](https://github.com/tulasi68/GetOffline/tree/native-nudge/android-companion). This repository builds and publishes the APK from that shared source so the web settings and native reminder behavior stay aligned.
+## What it does
 
-## Privacy and permissions
+- Receives reminder settings from GetOffline → Me through the `getoffline://nudge/settings` app link.
+- Schedules quiet Android notifications for the first nudge and repeat interval.
+- Chooses messages randomly and avoids repeating the previous message.
+- Restores the schedule after device restart.
+- Includes a user-started 20-minute offline break timer.
 
-- Uses Android notifications only.
-- Does not request Usage Access, Accessibility, overlay, or screen-monitoring permissions.
-- Stores the enabled state and reminder intervals on the device.
-- Reminder notifications are quiet by default (no sound or vibration).
+## Privacy
+
+- Requests Android notification permission only when nudges are enabled.
+- Uses the standard boot-completed broadcast to restore the reminder schedule.
+- Does not request Usage Access, Accessibility, overlay, or exact-alarm permissions.
+- Does not monitor app usage, read screen-time data, or upload personal data.
+- Notifications are silent and have vibration disabled.
 
 ## Build
 
-Run the **Build APK** workflow manually. It checks out the Android source from GetOffline, builds the debug APK, and publishes it as a GitHub release.
+Run the **Build APK** workflow manually, or push changes under `android/` to the `native-nudge` branch. The workflow builds the debug APK and publishes it as a GitHub release.
